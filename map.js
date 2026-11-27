@@ -7,6 +7,32 @@ map.attributionControl.addAttribution(
   '<a href="https://www.linkedin.com/in/mohammad2001yazdani/" target="_blank" rel="noopener noreferrer">Mohammad Yazdani</a>' +
   ' | <a href="https://github.com/mohammadyazdaniz/ahvaz-map" target="_blank" rel="noopener noreferrer">Map Source</a>'
 );
+const accuracyNotice = L.control({
+    position: 'bottomright'
+});
+
+accuracyNotice.onAdd = function () {
+    const div = L.DomUtil.create(
+        'div', 'accuracy-notice'
+    );
+
+    div.innerHTML = `
+        <button type="button" class="accuracy-notice-button">
+            ⓘ دقت زمین‌مرجع‌سازی نقشه‌های تاریخی در حال بهبود است.
+        </button>
+    `;
+
+    L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
+
+    div.querySelector('button').onclick = function () {
+        document.getElementById('about-dialog').showModal();
+    };
+
+    return div;
+};
+
+accuracyNotice.addTo(map);
 const params = new URLSearchParams(location.hash.slice(1));
 if (Object.hasOwn(bounds, params.get('year'))) year.value = params.get('year');
 const savedTransparency = Number(params.get('transparency'));
