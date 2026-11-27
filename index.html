@@ -90,6 +90,37 @@
 .leaflet-control-attribution{max-width:calc(100vw - 125px);max-height:80px;overflow:auto}
 .noscript-note{position:fixed;inset:20%;z-index:1100;overflow:auto;background:#fffdf4;padding:20px}
 @media(max-width:600px){.historical{width:calc(50vw - 12px);max-width:240px}.historical h1{font-size:13px}.present{max-width:calc(50vw - 54px)}.panel select{width:100%;font-size:12px}.panel-actions{gap:5px}.panel-actions button{font-size:12px}.about-dialog{padding:16px;font-size:14px}.dialog-header{top:-16px}}
+.accuracy-notice {
+    direction: rtl;
+    background: rgba(255, 253, 244, 0.92);
+    border: 1px solid #d6d1c0;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px #00000015;
+    max-width: calc(100vw - 130px);
+}
+
+.accuracy-notice-button {
+    background: transparent;
+    border: none;
+    color: #53665e;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    font-size: 11px;
+    padding: 4px 8px;
+    cursor: pointer;
+    text-align: right;
+}
+
+.accuracy-notice-button:hover {
+    color: #153e35;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .accuracy-notice-button {
+        font-size: 9px;
+        padding: 3px 5px;
+    }
+}
 </style>
 </head>
 <body>
