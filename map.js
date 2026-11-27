@@ -60,7 +60,10 @@ let current = layers[modern.value];
 let historical;
 function makeHistorical() {
  const y = year.value;
- return L.tileLayer('tiles-lossless/' + y + '/{z}/{x}/{y}.png', {bounds: bounds[y], minZoom: 12, maxNativeZoom: y === '1335' ? 18 : 17, maxZoom: 19, noWrap: true});
+ const attribution = y === '1335'
+   ? '<a href="https://www.ncc.gov.ir/">سازمان نقشه‌برداری کشور</a>'
+   : 'Sahab · <a href="https://uwm.edu/lib-collections/agsl-digital-map-collection/">UWM Libraries / AGSL</a>';
+ return L.tileLayer('tiles-lossless/' + y + '/{z}/{x}/{y}.png', {bounds: bounds[y], minZoom: 12, maxNativeZoom: y === '1335' ? 18 : 17, maxZoom: 19, noWrap: true, attribution});
 }
 historical = makeHistorical().addTo(map);
 const comparison = L.control.sideBySide(current, historical).addTo(map);

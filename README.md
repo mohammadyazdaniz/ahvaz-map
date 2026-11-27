@@ -1,59 +1,130 @@
 # نقشه تاریخی اهواز | Ahvaz Historical Map
 
-**نمایش زنده / Live demo:** https://mohammadyazdaniz.github.io/ahvaz-map/
+**[مشاهدهٔ نقشهٔ تعاملی · Open the live map](https://mohammadyazdaniz.github.io/ahvaz-map/)**
 
-نقشه‌ای تعاملی برای مشاهده و مقایسهٔ تحول تاریخی شهر اهواز؛ عکس هوایی سال ۱۳۳۵ و نقشه‌های ۱۹۶۰ و ۱۹۷۱ میلادی در کنار نقشه و تصاویر ماهواره‌ای امروزی شهر.
+نقشه تاریخی اهواز ابزاری تعاملی برای مشاهدهٔ گذشتهٔ شهر و مقایسهٔ آن با نقشه‌ها و تصاویر ماهواره‌ای معاصر است. عکس‌های هوایی **۱۳۳۵ شمسی** و دو نقشهٔ تاریخی با برچسب **۱۹۶۰ و ۱۹۷۱ میلادی** را انتخاب کنید، روی محلهٔ دلخواه بزرگ‌نمایی کنید و با جابه‌جایی نوار مقایسه، تغییرات دو سوی رود کارون را ببینید.
 
-An interactive side-by-side map comparing historical imagery of Ahvaz, Iran — a 1956 (1335 SH) aerial photo and 1960/1971 maps — against present-day satellite imagery and street maps.
+**Ahvaz Historical Map** is an interactive map of Ahvaz (also spelled Ahwaz), Khuzestan, Iran. Explore aerial photographs from **1335 SH (1956–57)** and historical city maps labelled **1960 and 1971**, alongside contemporary street maps and satellite imagery. Follow the Karun River, compare street patterns, and explore how the city has changed.
 
-## ویژگی‌ها | Features
+[![نقشهٔ سحاب با برچسب ۱۹۷۱، مجموعهٔ دانشگاه ویسکانسین–میلواکی | Sahab Map of Ahwaz, UWM Libraries](assets/ahvaz-map-preview.png)](https://mohammadyazdaniz.github.io/ahvaz-map/)
 
-- مقایسهٔ نقشهٔ تاریخی و وضع موجود با نواری قابل‌کشیدن (Side-by-side historical/present comparison with a draggable divider)
-- چند منبع تصویر برای وضع موجود: MapTiler، Sentinel-2 (2025 و 2016)، OpenStreetMap، و در صورت وجود کلید API، Mapbox و Esri
-- قابلیت اشتراک‌گذاری نما از طریق URL (مختصات، زوم، سال تاریخی، لایهٔ وضع موجود و درصد تقسیم)
-- Multiple present-day basemaps: MapTiler Satellite, Sentinel-2 cloudless (2025 and 2016), OpenStreetMap, and (with an API key) Mapbox and Esri satellite imagery
-- Shareable view state via URL hash (coordinates, zoom, historical year, basemap, and split position)
+*پیش‌نمایش نقشهٔ تاریخی لایهٔ ۱۹۷۱، از مجموعهٔ دانشگاه ویسکانسین–میلواکی. برای ورود به نقشهٔ تعاملی، تصویر را انتخاب کنید. / Preview of the historical map used for the 1971 layer, from UWM Libraries. Select it to open the interactive map.*
 
-## نحوهٔ استفاده از URL | URL parameters
+## لایه‌های تاریخی و منابع | Historical layers and sources
 
-آدرس نقشه وضعیت نما را در بخش hash نگه می‌دارد، برای مثال:
+| لایه / Layer | محتوا / Content | مرجع / Reference |
+| --- | --- | --- |
+| **۱۳۳۵ شمسی · 1956–57** | عکس‌های هوایی اهواز، موزاییک‌شده و زمین‌مرجع‌شده در این پروژه / Aerial photographs assembled and georeferenced for this project | **[سازمان نقشه‌برداری کشور · National Cartographic Center of Iran](https://www.ncc.gov.ir/)** |
+| **1960 · ۱۳۳۹** | نقشهٔ سحاب، چاپ اول مه ۱۹۶۰، مقیاس ۱:۱۰٬۰۰۰ / Sahab city map, first edition May 1960, scale 1:10,000 | **[University of Wisconsin–Milwaukee Libraries — American Geographical Society Library](https://uwm.edu/lib-collections/agsl-digital-map-collection/)** |
+| **1971 · برچسب لایه** | نقشهٔ سحاب با عنوان Map of Ahwaz، شمارهٔ ۱۳۸، مقیاس تقریبی ۱:۲۰٬۰۰۰ / Sahab Map of Ahwaz, map no. 138, approximate scale 1:20,000 | **[University of Wisconsin–Milwaukee Libraries — American Geographical Society Library](https://uwm.edu/lib-collections/agsl-digital-map-collection/)** |
 
-```
-#view=31.33320,48.68321,16&year=1335&modern=esri&split=49
-```
+مرجع اسکن دو نقشه، کتابخانهٔ انجمن جغرافیایی آمریکا در دانشگاه ویسکانسین–میلواکی است؛ ناشر اصلی نقشه‌ها **مؤسسهٔ جغرافیایی و کارتوگرافی سحاب** است. پیوند ویسکانسین به صفحهٔ مجموعه اشاره می‌کند. برای یافتن رکوردها، هر دو املای **Ahvaz** و **Ahwaz** را جست‌وجو کنید.
 
-| پارامتر | توضیح |
+**دربارهٔ تاریخ نقشهٔ ۱۹۷۱:** روی اسکن، مهر دریافت کتابخانه به تاریخ ۱۵ مارس ۱۹۷۱ دیده می‌شود. این تاریخ به‌تنهایی سال انتشار نقشه را اثبات نمی‌کند؛ «۱۹۷۱» نام فعلی لایه در پروژه است.
+
+The Wisconsin library is the source credited for the two scanned maps; **Sahab Geographical & Drafting Institute** is their original publisher. The 1971 layer carries a library receipt stamp dated **15 March 1971**, which should not be treated as proof of publication year. The library link leads to the collection, rather than an individual catalog record.
+
+## چه چیزهایی می‌توان بررسی کرد؟ | What you can explore
+
+- **رود کارون و پل‌ها / Karun River and bridges:** compare the river corridor and connections between its banks.
+- **بافت و محله‌های شهر / Neighborhoods and urban form:** explore differences in street patterns, built areas, and open land within the historical coverage.
+- **راه‌آهن و مسیرهای اصلی / Railways and main roads:** follow transport routes across the available dates.
+- **تاریخ شهری / Urban history:** use the map as a visual starting point for research, teaching, and local history discussions.
+
+نقشه‌های ترسیمی و عکس‌های هوایی روش‌های متفاوتی برای نمایش شهر دارند. نبودن یک عارضه در نقشهٔ قدیمی لزوماً به معنی نبودن آن در آن دوره نیست؛ مقیاس و هدف نقشه هم بر جزئیات اثر می‌گذارند.
+
+Historical maps and aerial photography represent the city differently. A missing feature can reflect the map's scale or purpose, so comparisons should be checked against other historical evidence.
+
+## راهنمای استفاده | How to use
+
+1. **[نقشه را باز کنید / Open the map](https://mohammadyazdaniz.github.io/ahvaz-map/).**
+2. از منوی «تاریخی»، عکس هوایی ۱۳۳۵ یا یکی از نقشه‌ها را انتخاب کنید. / Select a historical layer.
+3. از منوی «وضع موجود»، نقشهٔ خیابان‌ها یا تصویر ماهواره‌ای را انتخاب کنید. / Choose a comparison basemap.
+4. نوار وسط را بکشید و محل دلخواه را بررسی کنید. / Drag the divider, pan, and zoom.
+5. برای مشاهدهٔ تمام محدودهٔ تاریخی، «نمای کل» را بزنید. / Use the full-extent button to see the layer's coverage.
+6. آدرس مرورگر را کپی کنید تا همین نما را به اشتراک بگذارید. / Copy the browser URL to share the current view.
+
+قسمت‌های هاشورخورده خارج از پوشش تصویر تاریخی‌اند. لایه‌های مقایسه نیز الزاماً تصویر زنده یا متعلق به امروز نیستند؛ گزینه‌های Sentinel-2 سال موزاییک را در نام خود دارند.
+
+Hatched areas indicate missing historical coverage. Satellite basemaps are not live imagery; Sentinel-2 options identify their mosaic year explicitly.
+
+## نقشه‌ها و تصاویر مقایسه | Comparison basemaps
+
+| گزینه / Option | توضیح / Description |
 | --- | --- |
-| `view` | `lat,lng,zoom` |
-| `year` | سال نقشهٔ تاریخی: `1335`, `1960`, `1971` |
-| `modern` | لایهٔ وضع موجود: `satellite`, `sentinel2025`, `sentinel2016`, `streets`, و در صورت پیکربندی `mapbox`, `esri` |
-| `split` | درصد موقعیت نوار تقسیم (۰ تا ۱۰۰) |
+| MapTiler Satellite | تصویر ماهواره‌ای / Satellite basemap |
+| OpenStreetMap | نقشهٔ معابر و عوارض / Street and feature map |
+| Sentinel-2 (2025) | موزاییک cloudless سال ۲۰۲۵، ارائه‌شده توسط EOX / EOX cloudless mosaic |
+| Sentinel-2 (2016) | موزاییک cloudless سال ۲۰۱۶، ارائه‌شده توسط EOX / EOX cloudless mosaic |
+| Mapbox / Esri | در صورت پیکربندی کلید مربوطه نمایش داده می‌شوند / Available when the corresponding keys are configured |
 
-## راه‌اندازی محلی | Local development
+## دقت مکانی | Positional accuracy
 
-این یک سایت استاتیک است و نیازی به مرحلهٔ build ندارد:
+تصاویر تاریخی برای هم‌پوشانی با نقشهٔ معاصر زمین‌مرجع شده‌اند. اختلاف مکانی ناشی از اسکن، تعمیم نقشه، تغییر عوارض و انتخاب نقاط کنترل باقی می‌ماند. برنامه مقادیر تقریبی RMS حدود **۳۵ متر برای ۱۳۳۵، ۸۸ متر برای ۱۹۶۰ و ۱۳۲ متر برای ۱۹۷۱** را نمایش می‌دهد. این مقادیر تضمین دقت در تمام نقاط نیستند، به‌ویژه در حاشیهٔ محدوده‌ها.
+
+The app reports approximate RMS alignment discrepancies of **35 m, 88 m, and 132 m** for the 1335, 1960, and 1971 layers respectively. Accuracy varies across each layer. This map supports historical interpretation; parcel boundaries and precise measurements require appropriate survey data.
+
+## اشتراک‌گذاری نما | Share a map view
+
+The URL stores the map state after `#`. For example:
+
+```text
+https://mohammadyazdaniz.github.io/ahvaz-map/#view=31.3238,48.6764,15&year=1960&modern=streets&split=50
+```
+
+| Parameter | کاربرد / Meaning |
+| --- | --- |
+| `view` | عرض، طول جغرافیایی و بزرگ‌نمایی / `latitude,longitude,zoom` |
+| `year` | `1335`, `1960`, or `1971` |
+| `modern` | `satellite`, `streets`, `sentinel2025`, `sentinel2016`; also `mapbox` and `esri` when configured |
+| `split` | موقعیت جداکننده از ۰ تا ۱۰۰ / Divider position from 0 to 100 |
+
+## اجرا و ساختار پروژه | Run locally
+
+این پروژه یک وب‌سایت استاتیک است و مرحلهٔ build ندارد. مخزن را دریافت و از پوشهٔ آن یک وب‌سرور اجرا کنید:
 
 ```sh
-cd ahvaz-web
+git clone https://github.com/mohammadyazdaniz/ahvaz-map.git
+cd ahvaz-map
 python -m http.server 8000
 ```
 
-سپس به آدرس `http://localhost:8000` مراجعه کنید. برای فعال‌سازی لایه‌های Mapbox و Esri، کلیدهای مربوطه را در `config.js` قرار دهید.
+Open **http://localhost:8000/**. In the original local workspace, serve the `ahvaz-web` directory instead. Tile files must be present for historical layers to display.
 
-This is a static site with no build step — just serve the `ahvaz-web` folder and open it in a browser. Set `MAPBOX_PUBLIC_TOKEN` and/or `ARCGIS_API_KEY` in `config.js` to enable those basemaps.
+| File / directory | Purpose |
+| --- | --- |
+| `index.html` | رابط فارسی، معرفی و منابع / Interface, descriptive content, and metadata |
+| `map.js` | رفتار نقشه و لایه‌ها / Map behavior and layers |
+| `bounds.js` | محدودهٔ لایه‌های تاریخی / Historical layer bounds |
+| `config.js` | پیکربندی سرویس‌های نقشه / Basemap configuration |
+| `tiles-lossless/` | کاشی‌های تصاویر تاریخی / Historical raster tiles |
+| `assets/ahvaz-map-preview.png` | پیش‌نمایش README و اشتراک‌گذاری / README and sharing preview |
+| `sitemap.xml` | نشانی اصلی صفحه برای موتورهای جست‌وجو / Canonical page for search discovery |
 
-## منابع و حق نشر داده‌ها | Data sources & attribution
+Configure `MAPBOX_PUBLIC_TOKEN` and `ARCGIS_API_KEY` in `config.js` to enable those providers. Browser-side keys are visible to visitors; use provider-supported website restrictions and appropriate permissions.
 
-- عکس هوایی ۱۳۳۵ و نقشه‌های تاریخی اهواز (۱۹۶۰ و ۱۹۷۱) — جورف‌رفرنس‌شده توسط این پروژه
-- [MapTiler](https://www.maptiler.com/) satellite imagery
-- [Sentinel-2 cloudless](https://s2maps.eu) by [EOX IT Services GmbH](https://maps.eox.at/)
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
-- [Mapbox](https://www.mapbox.com/) satellite imagery (when configured)
-- [Esri](https://www.esri.com/), Maxar, Earthstar Geographics, and the GIS User Community (when configured)
-- Built with [Leaflet](https://leafletjs.com/) and [Leaflet.SideBySide](https://github.com/digidem/leaflet-side-by-side)
+## ارجاع و حقوق منابع | Attribution and reuse
 
-## نویسنده | Author
+**Suggested project citation / ارجاع پیشنهادی:**
 
-ساخته‌شده توسط [Mohammad Yazdani](https://www.linkedin.com/in/mohammad2001yazdani/)
+> Yazdani, Mohammad. *Ahvaz Historical Map — نقشه تاریخی اهواز*. https://mohammadyazdaniz.github.io/ahvaz-map/ (include your access date).
 
-Developed by [Mohammad Yazdani](https://www.linkedin.com/in/mohammad2001yazdani/)
+هنگام استفاده از تصویر یا نتایج مقایسه، نام لایه، مرجع اصلی داده و این پروژه را ذکر کنید. زمین‌مرجع‌سازی و نمایش تعاملی توسط این پروژه انجام شده است؛ حقوق نقشه‌ها و تصاویر اصلی متعلق به صاحبان مربوطه است.
+
+Credit both this project and the original data source when citing a comparison or reproducing an image. Source material and basemaps retain their respective rights and terms; this README does not grant a blanket license for them.
+
+- Historical maps: **[UWM Libraries / American Geographical Society Library](https://uwm.edu/libraries/agsl/)**; original publisher **Sahab**.
+- Aerial photographs: **[سازمان نقشه‌برداری کشور / National Cartographic Center of Iran](https://www.ncc.gov.ir/)**.
+- [MapTiler](https://www.maptiler.com/) satellite imagery.
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- [EOX Sentinel-2 cloudless](https://maps.eox.at/): contains modified Copernicus Sentinel data; see the selected layer's attribution for its license.
+- [Mapbox](https://www.mapbox.com/) and [Esri](https://www.esri.com/), with imagery-provider credits shown when those layers are used.
+- Mapping interface: [Leaflet](https://leafletjs.com/) and [Leaflet.SideBySide](https://github.com/digidem/leaflet-side-by-side).
+
+## مشارکت و ارتباط | Contribute and contact
+
+اگر خطای مکانی، مشکل نمایش یا منبع دقیق‌تری برای نقشه‌ها پیدا کردید، در [بخش Issues](https://github.com/mohammadyazdaniz/ahvaz-map/issues) گزارش کنید. نام لایه و پیوند نمای نقشه کمک می‌کند محل مشکل مشخص شود.
+
+Report alignment issues, display problems, or better source references through [GitHub Issues](https://github.com/mohammadyazdaniz/ahvaz-map/issues). Include the layer name and a shared map URL so the location can be checked.
+
+**طراحی و توسعه / Designed and developed by [Mohammad Yazdani](https://www.linkedin.com/in/mohammad2001yazdani/).**
