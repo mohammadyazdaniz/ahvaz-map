@@ -16,10 +16,10 @@
 <meta property="og:locale" content="fa_IR">
 <meta property="og:site_name" content="Ahvaz Historical Map | نقشه تاریخی اهواز">
 <meta property="og:image" content="https://mohammadyazdaniz.github.io/ahvaz-map/assets/ahvaz-map-preview.png">
-<meta property="og:image:alt" content="نقشه تاریخی اهواز، سحاب، مجموعهٔ دانشگاه ویسکانسین–میلواکی | Sahab Map of Ahwaz">
+<meta property="og:image:alt" content="نقشهٔ تاریخی اهواز | Historical map of Ahvaz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mohammadyazdaniz.github.io/ahvaz-map/assets/ahvaz-map-preview.png">
-<meta name="twitter:image:alt" content="Sahab historical Map of Ahwaz from UWM Libraries">
+<meta name="twitter:image:alt" content="Historical map of Ahvaz">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta name="twitter:title" content="نقشه تاریخی اهواز | مقایسه اهواز قدیم و امروز">
 <meta name="twitter:description" content="نقشهٔ تعاملی تاریخی اهواز: مشاهده و مقایسهٔ نقشه و تصاویر تاریخی اهواز با نقشه و تصاویر امروزی شهر.">
@@ -53,14 +53,16 @@
 #map .leaflet-sbs-range:focus-visible::-webkit-slider-thumb{outline:3px solid #154ee8;outline-offset:3px}
 #map .leaflet-sbs-range:focus-visible::-moz-range-thumb{outline:3px solid #154ee8;outline-offset:3px}
 #status{max-width:18em}#status:empty{display:none}
-.historical{width:min(340px,calc(50vw - 24px));max-height:calc(100dvh - 110px);overflow:auto}
+.historical{width:min(240px,calc(50vw - 24px));max-height:calc(100dvh - 110px);overflow:auto;padding:8px 10px}
+.historical h1{font-size:15px;margin-bottom:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .present{max-width:calc(50vw - 70px)}
 .panel select{max-width:100%}
-.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.transparency-control{margin-top:12px;padding-top:10px;border-top:1px solid #d6d1c0}
-.transparency-control label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-#transparency{width:100%;margin:8px 0;accent-color:#153e35;direction:ltr;min-height:24px;cursor:pointer}
-.transparency-hints{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:#42564e}
+.panel-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.panel-actions button{font-size:12px;padding:3px 7px}
+.panel.transparency-control{top:auto;right:auto;left:10px;bottom:calc(max(36px,var(--map-credits-height,80px)) + 12px + env(safe-area-inset-bottom));width:168px;max-width:calc(100vw - 20px);padding:6px 9px;border-radius:9px}
+.transparency-control label{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:12px}
+#transparency{display:block;width:100%;margin:2px 0 0;accent-color:#153e35;direction:ltr;height:24px;cursor:pointer}
 .about-dialog{width:min(640px,calc(100vw - 32px));max-height:80dvh;border:1px solid #d6d1c0;border-radius:14px;padding:20px;background:#fffdf4;color:#153e35;font:inherit;line-height:1.85;overflow:auto}
 .about-dialog::backdrop{background:#142b2470}
 .about-dialog h2{font-size:18px;margin:14px 0 8px}
@@ -70,18 +72,18 @@
 #about-close{min-width:44px;min-height:44px}
 .leaflet-control-attribution{max-width:calc(100vw - 125px);max-height:80px;overflow:auto}
 .noscript-note{position:fixed;inset:20%;z-index:1100;overflow:auto;background:#fffdf4;padding:20px}
-@media(max-width:600px){.historical{width:calc(50vw - 12px);max-width:none}.present{max-width:calc(50vw - 54px)}.panel select{width:100%;font-size:12px}.panel-actions{gap:5px}.panel-actions button{font-size:12px}.transparency-control label{font-size:12px;flex-wrap:wrap}.about-dialog{padding:16px;font-size:14px}.dialog-header{top:-16px}.transparency-hints{font-size:10px}}
+@media(max-width:600px){.historical{width:calc(50vw - 12px);max-width:240px}.historical h1{font-size:13px}.present{max-width:calc(50vw - 54px)}.panel select{width:100%;font-size:12px}.panel-actions{gap:5px}.panel-actions button{font-size:12px}.about-dialog{padding:16px;font-size:14px}.dialog-header{top:-16px}}
 </style>
 </head>
 <body>
 <div id="map" aria-label="نقشهٔ مقایسه‌ای اهواز"></div>
 <section class="panel historical">
-<h1>نقشه تاریخی اهواز، دیروز و امروز</h1>
-<label for="year">تاریخی · سال خورشیدی</label>
+<h1>نقشهٔ تاریخی اهواز</h1>
+<label class="sr-only" for="year">نقشهٔ تاریخی · سال خورشیدی</label>
 <select id="year"><option value="1335">عکس هوایی ۱۳۳۵</option><option value="1960">نقشهٔ ۱۳۳۹</option><option value="1971">نقشهٔ ۱۳۴۹ (مهر دریافت)</option></select>
-<div class="panel-actions"><button id="extent" type="button">نمای کل</button><button id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">دربارهٔ نقشه</button></div>
-<div class="transparency-control"><label for="transparency">شفافیت نقشهٔ تاریخی <output id="transparency-value" for="transparency">۰٪</output></label><input id="transparency" type="range" min="0" max="100" step="1" value="0"><div class="transparency-hints"><span>کاملاً نمایان</span><span>کاملاً شفاف</span></div></div>
-<small id="accuracy"></small><small>بیرون پوشش تاریخی، فقط نقشهٔ پایه دیده می‌شود.</small></section>
+<div class="panel-actions"><button id="extent" type="button">نمای کل</button><button id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">درباره</button></div>
+</section>
+<section class="panel transparency-control" aria-label="شفافیت نقشهٔ تاریخی"><label for="transparency">شفافیت <output id="transparency-value" for="transparency">۰٪</output></label><input id="transparency" type="range" min="0" max="100" step="1" value="0" aria-label="شفافیت نقشهٔ تاریخی؛ صفر کاملاً نمایان و صد کاملاً شفاف"></section>
 <section class="panel present"><label for="modern">وضع موجود</label><select id="modern"><option value="satellite">MapTiler Satellite</option><option value="sentinel2025">Sentinel-2 (۱۴۰۳–۱۴۰۴)</option><option value="sentinel2016">Sentinel-2 (۱۳۹۴–۱۳۹۵)</option><option value="streets">OpenStreetMap</option></select><small id="status" role="status"></small><button id="retry-layer" type="button" hidden>تلاش دوباره</button></section>
 <a id="maptiler-logo" href="https://www.maptiler.com/" target="_blank" rel="noopener noreferrer"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler"></a>
 <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">دربارهٔ نقشه تاریخی اهواز</h2><button id="about-close" type="button" autofocus>بستن</button></div>
@@ -89,13 +91,12 @@
 <p>این نقشهٔ تعاملی با هدف نمایش و بررسی تحول تاریخی شهر اهواز توسعه یافته است. در این پروژه می‌توان نقشه تاریخی اهواز، از جمله عکس هوایی سال ۱۳۳۵ و نقشه‌های ۱۳۳۹ و ۱۳۴۹ خورشیدی، را در کنار نقشه و تصاویر ماهواره‌ای امروزی شهر مشاهده و مقایسه کرد.</p>
 <p>این ابزار امکان بررسی تغییرات ساختار شهری اهواز، توسعهٔ محدودهٔ شهر، تغییرات شبکهٔ معابر و تحول بافت شهری را در طول زمان فراهم می‌کند. برای مقایسه، نوار جداکننده را به چپ و راست بکشید یا نقشهٔ تاریخی و وضع موجود را از منوهای بالا انتخاب کنید.</p>
 <p lang="en" dir="ltr">An interactive historical map of Ahvaz, Iran, comparing a 1956 (1335 SH) aerial photo and 1960/1971 maps with present-day satellite imagery and street maps.</p>
-<h2>منابع نقشه‌ها | Sources</h2>
-<p>اسکن نقشه‌های تاریخی با برچسب ۱۳۳۹ و ۱۳۴۹: <a href="https://uwm.edu/lib-collections/agsl-digital-map-collection/">کتابخانهٔ انجمن جغرافیایی آمریکا، دانشگاه ویسکانسین–میلواکی</a>؛ ناشر اصلی: مؤسسهٔ سحاب. تاریخ ۲۴ اسفند ۱۳۴۹ روی اسکن، مهر دریافت کتابخانه است و به‌تنهایی تاریخ انتشار را مشخص نمی‌کند.</p>
-<p lang="en" dir="ltr">Explore Ahvaz (Ahwaz), Khuzestan, Iran, along the Karun River. Historical map scans are credited to the American Geographical Society Library, University of Wisconsin–Milwaukee Libraries; the original publisher is Sahab. The 1971 label reflects a library receipt stamp, rather than a verified publication year.</p>
+<p>تاریخ ۲۴ اسفند ۱۳۴۹ روی اسکن، مهر دریافت کتابخانه است و به‌تنهایی تاریخ انتشار را مشخص نمی‌کند. اطلاعات کامل منابع در مخزن گیت‌هاب پروژه آمده است.</p>
 <h2>راهنمای مقایسه و دقت مکانی</h2>
+<p id="accuracy"></p>
 <p>برای بررسی محله‌ها، پل‌های کارون و شبکهٔ معابر، سال و لایهٔ مقایسه را انتخاب کنید. نوار میانی را بکشید یا با کنترل شفافیت، نقشهٔ امروزی را از زیر نقشهٔ تاریخی ببینید. برای اشتراک‌گذاری همین نما، آدرس مرورگر را کپی کنید. بیرون از پوشش تاریخی فقط نقشهٔ پایه دیده می‌شود. تصاویر ماهواره‌ای زنده نیستند. اختلاف مکانی تصاویر تاریخی در نقاط مختلف متفاوت است؛ این نقشه برای مطالعهٔ تاریخ شهر تهیه شده است.</p>
 <p><a href="assets/ahvaz-map-preview.png">مشاهدهٔ پیش‌نمایش نقشه / Map preview</a> · <a href="https://github.com/mohammadyazdaniz/ahvaz-map#readme">راهنمای کامل و منابع / Documentation</a></p>
 <p>طراحی و توسعه: <a href="https://www.linkedin.com/in/mohammad2001yazdani/">محمد یزدانی · Mohammad Yazdani</a></p>
 </dialog>
-<noscript><section class="noscript-note"><h2>نقشه تاریخی اهواز | Ahvaz Historical Map</h2><p>برای حرکت و مقایسهٔ لایه‌ها، JavaScript را فعال کنید. عکس هوایی ۱۳۳۵ و نقشه‌های سحاب با برچسب ۱۳۳۹ و ۱۳۴۹ از مجموعهٔ دانشگاه ویسکانسین–میلواکی در این پروژه نمایش داده می‌شوند.</p><p lang="en" dir="ltr">Enable JavaScript to explore the interactive map. You can also view the static preview or read the bilingual project documentation.</p><a href="assets/ahvaz-map-preview.png"><img src="assets/ahvaz-map-preview.png" alt="پیش‌نمایش نقشه اهواز | Ahvaz map preview" style="max-width:100%;height:auto"></a><p><a href="https://github.com/mohammadyazdaniz/ahvaz-map#readme">راهنما و منابع | Guide and sources</a></p></section></noscript>
-<script src="vendor/leaflet.js"></script><script src="vendor/leaflet-side-by-side.min.js"></script><script src="bounds.js"></script><script src="config.js?v=esri1"></script><script src="map.js?v=transparency2"></script></body></html>
+<noscript><section class="noscript-note"><h2>نقشه تاریخی اهواز | Ahvaz Historical Map</h2><p>برای حرکت و مقایسهٔ لایه‌ها، JavaScript را فعال کنید. عکس هوایی ۱۳۳۵ و نقشه‌های تاریخی با برچسب ۱۳۳۹ و ۱۳۴۹ در این پروژه نمایش داده می‌شوند.</p><p lang="en" dir="ltr">Enable JavaScript to explore the interactive map. You can also view the static preview or read the bilingual project documentation.</p><a href="assets/ahvaz-map-preview.png"><img src="assets/ahvaz-map-preview.png" alt="پیش‌نمایش نقشه اهواز | Ahvaz map preview" style="max-width:100%;height:auto"></a><p><a href="https://github.com/mohammadyazdaniz/ahvaz-map#readme">راهنما و منابع | Guide and sources</a></p></section></noscript>
+<script src="vendor/leaflet.js"></script><script src="vendor/leaflet-side-by-side.min.js"></script><script src="bounds.js"></script><script src="config.js?v=esri1"></script><script src="map.js?v=compact3"></script></body></html>

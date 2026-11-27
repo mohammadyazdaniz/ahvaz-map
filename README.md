@@ -48,11 +48,11 @@ The Persian controls use Solar Hijri dates. The 1960 map is labelled 1339; the m
 5. برای مشاهدهٔ تمام محدودهٔ تاریخی، «نمای کل» را بزنید. / Use the full-extent button to see the layer's coverage.
 6. آدرس مرورگر را کپی کنید تا همین نما را به اشتراک بگذارید. / Copy the browser URL to share the current view.
 
-کنترل **شفافیت نقشهٔ تاریخی** از صفر (کاملاً نمایان) تا صد (کاملاً شفاف) تنظیم می‌شود. نقشهٔ امروزی زیر لایهٔ تاریخی باقی می‌ماند؛ با افزایش شفافیت، عوارض دو دوره را روی هم ببینید. این تنظیم هنگام تغییر سال یا نقشهٔ پایه حفظ می‌شود و همراه پیوند نما به اشتراک گذاشته می‌شود.
+کنترل کوچک **شفافیت** در گوشهٔ پایین سمت چپ نقشه قرار دارد و از صفر (کاملاً نمایان) تا صد (کاملاً شفاف) تنظیم می‌شود. نقشهٔ امروزی زیر لایهٔ تاریخی باقی می‌ماند؛ با افزایش شفافیت، عوارض دو دوره را روی هم ببینید. این تنظیم هنگام تغییر سال یا نقشهٔ پایه حفظ می‌شود و همراه پیوند نما به اشتراک گذاشته می‌شود.
 
 Use the historical transparency slider to fade the old map over the contemporary basemap: **0%** is fully visible and **100%** is fully transparent. It works alongside the comparison divider and persists when switching layers or sharing a view. This interaction is inspired by [Ali Tayebi's Naseri map](https://github.com/alitayebi/maps/tree/master/naseri).
 
-دکمهٔ **دربارهٔ نقشه** کنار «نمای کل» یک پنجرهٔ مستقل باز می‌کند. آن را با «بستن»، کلید Escape یا انتخاب بیرون پنجره ببندید. / The About button opens a separate dialog, away from the map credits.
+دکمهٔ **درباره** کنار «نمای کل» یک پنجرهٔ مستقل باز می‌کند. اطلاعات دقت مکانی در این پنجره قرار دارد. آن را با «بستن»، کلید Escape یا انتخاب بیرون پنجره ببندید. / The About button opens a separate dialog containing accuracy information. The compact transparency slider sits in the lower-left corner, above map credits.
 
 بیرون از محدودهٔ تصویر تاریخی فقط نقشهٔ پایه دیده می‌شود. لایه‌های مقایسه نیز الزاماً تصویر زنده یا متعلق به امروز نیستند؛ گزینه‌های Sentinel-2 بازهٔ خورشیدی سال موزاییک را در نام خود دارند.
 

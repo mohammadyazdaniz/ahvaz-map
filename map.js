@@ -63,10 +63,8 @@ let current = layers[modern.value];
 let historical;
 function makeHistorical() {
  const y = year.value;
- const attribution = y === '1335'
-   ? ''
-   : 'Sahab · <a href="https://uwm.edu/lib-collections/agsl-digital-map-collection/">UWM Libraries / AGSL</a>';
- return L.tileLayer('tiles-lossless/' + y + '/{z}/{x}/{y}.png', {bounds: bounds[y], minZoom: 12, maxNativeZoom: y === '1335' ? 18 : 17, maxZoom: 19, noWrap: true, attribution, zIndex: 2, opacity: 1 - Number(transparency.value) / 100});
+ // Historical source references are documented in the repository README.
+ return L.tileLayer('tiles-lossless/' + y + '/{z}/{x}/{y}.png', {bounds: bounds[y], minZoom: 12, maxNativeZoom: y === '1335' ? 18 : 17, maxZoom: 19, noWrap: true, zIndex: 2, opacity: 1 - Number(transparency.value) / 100});
 }
 historical = makeHistorical().addTo(map);
 // Keep the basemap beneath the historical side so transparency reveals it.
@@ -160,3 +158,10 @@ element('maptiler-logo').hidden = modern.value !== 'satellite';
 if (modern.value === 'mapbox') statusMessage.textContent = 'این سرویس فعلا در دسترس نیست.';
 map.on('moveend', save);
 updateAccuracy();
+// Keep the corner slider clear of credits as they wrap or change by basemap.
+const credits = document.querySelector('.leaflet-control-attribution');
+if (credits && typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--map-credits-height', credits.offsetHeight + 'px');
+  }).observe(credits);
+}
