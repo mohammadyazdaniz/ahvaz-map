@@ -37,12 +37,22 @@ Historical maps and aerial photography represent the city differently. A missing
 
 ## راهنمای استفاده | How to use
 
+در رابط فارسی، لایه‌ها با سال‌های خورشیدی **۱۳۳۵، ۱۳۳۹ و ۱۳۴۹** نمایش داده می‌شوند. سال ۱۳۴۹ مربوط به مهر دریافت نقشه در کتابخانه است. شناسه‌های قدیمی URL برای سازگاری پیوندهای قبلی حفظ شده‌اند.
+
+The Persian controls use Solar Hijri dates. The 1960 map is labelled 1339; the map received on 15 March 1971 is labelled 1349. Existing URL layer identifiers remain compatible.
+
 1. **[نقشه را باز کنید / Open the map](https://mohammadyazdaniz.github.io/ahvaz-map/).**
 2. از منوی «تاریخی»، عکس هوایی ۱۳۳۵ یا یکی از نقشه‌ها را انتخاب کنید. / Select a historical layer.
 3. از منوی «وضع موجود»، نقشهٔ خیابان‌ها یا تصویر ماهواره‌ای را انتخاب کنید. / Choose a comparison basemap.
 4. نوار وسط را بکشید و محل دلخواه را بررسی کنید. / Drag the divider, pan, and zoom.
 5. برای مشاهدهٔ تمام محدودهٔ تاریخی، «نمای کل» را بزنید. / Use the full-extent button to see the layer's coverage.
 6. آدرس مرورگر را کپی کنید تا همین نما را به اشتراک بگذارید. / Copy the browser URL to share the current view.
+
+کنترل **شفافیت نقشهٔ تاریخی** از صفر (کاملاً نمایان) تا صد (کاملاً شفاف) تنظیم می‌شود. نقشهٔ امروزی زیر لایهٔ تاریخی باقی می‌ماند؛ با افزایش شفافیت، عوارض دو دوره را روی هم ببینید. این تنظیم هنگام تغییر سال یا نقشهٔ پایه حفظ می‌شود و همراه پیوند نما به اشتراک گذاشته می‌شود.
+
+Use the historical transparency slider to fade the old map over the contemporary basemap: **0%** is fully visible and **100%** is fully transparent. It works alongside the comparison divider and persists when switching layers or sharing a view. This interaction is inspired by [Ali Tayebi's Naseri map](https://github.com/alitayebi/maps/tree/master/naseri).
+
+دکمهٔ **دربارهٔ نقشه** کنار «نمای کل» یک پنجرهٔ مستقل باز می‌کند. آن را با «بستن»، کلید Escape یا انتخاب بیرون پنجره ببندید. / The About button opens a separate dialog, away from the map credits.
 
 قسمت‌های هاشورخورده خارج از پوشش تصویر تاریخی‌اند. لایه‌های مقایسه نیز الزاماً تصویر زنده یا متعلق به امروز نیستند؛ گزینه‌های Sentinel-2 سال موزاییک را در نام خود دارند.
 
@@ -78,6 +88,7 @@ https://mohammadyazdaniz.github.io/ahvaz-map/#view=31.3238,48.6764,15&year=1960&
 | `year` | `1335`, `1960`, or `1971` |
 | `modern` | `satellite`, `streets`, `sentinel2025`, `sentinel2016`; also `mapbox` and `esri` when configured |
 | `split` | موقعیت جداکننده از ۰ تا ۱۰۰ / Divider position from 0 to 100 |
+| `transparency` | شفافیت نقشهٔ تاریخی از ۰ تا ۱۰۰ / Historical transparency: 0 = opaque, 100 = transparent |
 
 ## اجرا و ساختار پروژه | Run locally
 

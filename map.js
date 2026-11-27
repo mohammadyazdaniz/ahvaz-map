@@ -1,5 +1,6 @@
 const element = id => document.getElementById(id);
 const year = element('year'), modern = element('modern');
+const transparency = element('transparency');
 const map = L.map('map', {minZoom: 12, maxZoom: 19, zoomAnimation: false});
 map.attributionControl.addAttribution(
   'Designed & Developed by ' +
@@ -8,6 +9,8 @@ map.attributionControl.addAttribution(
 );
 const params = new URLSearchParams(location.hash.slice(1));
 if (Object.hasOwn(bounds, params.get('year'))) year.value = params.get('year');
+const savedTransparency = Number(params.get('transparency'));
+if (Number.isFinite(savedTransparency)) transparency.value = Math.max(0, Math.min(100, savedTransparency));
 
 const [lat, lon, zoom] = (params.get('view') || '').split(',').map(Number);
 map.setView(lat > 31 && lat < 32 && lon > 48 && lon < 49 && zoom >= 12 && zoom <= 19 ? [lat, lon] : [31.3238, 48.6764], zoom >= 12 && zoom <= 19 ? zoom : 16);
@@ -23,7 +26,7 @@ function sentinelMosaic(year) {
     {
       maxNativeZoom: 14,
       maxZoom: 19,
-      attribution: `Sentinel-2 cloudless © <a href="https://maps.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data ${year} · ${license}`
+      attribution: `Sentinel-2 cloudless © <a href="https://maps.eox.at/">EOX</a> · داده‌های اصلاح‌شدهٔ Copernicus Sentinel ${year === 2025 ? '۱۴۰۳–۱۴۰۴' : '۱۳۹۴–۱۳۹۵'} · ${license}`
     }
   );
 }
@@ -61,12 +64,13 @@ let historical;
 function makeHistorical() {
  const y = year.value;
  const attribution = y === '1335'
-   ? '<a href="https://www.ncc.gov.ir/">سازمان نقشه‌برداری کشور</a>'
+   ? ''
    : 'Sahab · <a href="https://uwm.edu/lib-collections/agsl-digital-map-collection/">UWM Libraries / AGSL</a>';
- return L.tileLayer('tiles-lossless/' + y + '/{z}/{x}/{y}.png', {bounds: bounds[y], minZoom: 12, maxNativeZoom: y === '1335' ? 18 : 17, maxZoom: 19, noWrap: true, attribution});
+ return L.tileLayer('tiles-lossless/' + y + '/{z}/{x}/{y}.png', {bounds: bounds[y], minZoom: 12, maxNativeZoom: y === '1335' ? 18 : 17, maxZoom: 19, noWrap: true, attribution, zIndex: 2, opacity: 1 - Number(transparency.value) / 100});
 }
 historical = makeHistorical().addTo(map);
-const comparison = L.control.sideBySide(current, historical).addTo(map);
+// Keep the basemap beneath the historical side so transparency reveals it.
+const comparison = L.control.sideBySide([], historical).addTo(map);
 const divider = document.querySelector('.leaflet-sbs-range');
 divider.step = '0.01';
 const split = params.get('split');
@@ -84,7 +88,7 @@ divider.addEventListener('mousedown', () => map.dragging.disable());
 window.addEventListener('mouseup', () => map.dragging.enable());
 function save() {
  const c = map.getCenter();
- const p = new URLSearchParams({view: [c.lat.toFixed(5), c.lng.toFixed(5), map.getZoom()].join(','), year: year.value, modern: modern.value, split: Math.round(Number(divider.value) * 100)});
+ const p = new URLSearchParams({view: [c.lat.toFixed(5), c.lng.toFixed(5), map.getZoom()].join(','), year: year.value, modern: modern.value, split: Math.round(Number(divider.value) * 100), transparency: transparency.value});
  history.replaceState(null, '', '#' + p);
 }
 function updateAccuracy() { element('accuracy').textContent = 'خطای مکانی RMS حدود ' + ({'1335':'۳۵','1960':'۸۸','1971':'۱۳۲'}[year.value]) + ' متر'; }
@@ -96,7 +100,7 @@ function selectModern(name, message = '') {
   element('retry-layer').hidden = true;
   current = layers[name];
   current.addTo(map);
-  comparison.setLeftLayers(current);
+  current.setZIndex(1);
   element('maptiler-logo').hidden = name !== 'satellite';
   statusMessage.textContent = name === 'mapbox' ? 'این سرویس فعلا در دسترس نیست.' : message;
   save();
@@ -133,6 +137,24 @@ for (const [name, layer] of Object.entries(layers)) {
   });
 }
 current.addTo(map);
+current.setZIndex(1);
+function updateTransparency() {
+  const value = Number(transparency.value);
+  historical.setOpacity(1 - value / 100);
+  element('transparency-value').value = value.toLocaleString('fa-IR') + '٪';
+  transparency.setAttribute('aria-valuetext', value.toLocaleString('fa-IR') + ' درصد شفافیت');
+}
+transparency.addEventListener('input', updateTransparency);
+transparency.addEventListener('change', save);
+updateTransparency();
+const aboutDialog = element('about-dialog');
+element('about-open').onclick = () => aboutDialog.showModal();
+element('about-close').onclick = () => aboutDialog.close();
+aboutDialog.addEventListener('click', event => {
+  if (event.target !== aboutDialog) return;
+  const rect = aboutDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) aboutDialog.close();
+});
 element('extent').onclick = () => map.fitBounds(bounds[year.value], {padding: [32, 70]});
 element('maptiler-logo').hidden = modern.value !== 'satellite';
 if (modern.value === 'mapbox') statusMessage.textContent = 'این سرویس فعلا در دسترس نیست.';
