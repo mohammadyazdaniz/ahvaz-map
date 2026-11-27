@@ -54,9 +54,9 @@ Use the historical transparency slider to fade the old map over the contemporary
 
 دکمهٔ **دربارهٔ نقشه** کنار «نمای کل» یک پنجرهٔ مستقل باز می‌کند. آن را با «بستن»، کلید Escape یا انتخاب بیرون پنجره ببندید. / The About button opens a separate dialog, away from the map credits.
 
-قسمت‌های هاشورخورده خارج از پوشش تصویر تاریخی‌اند. لایه‌های مقایسه نیز الزاماً تصویر زنده یا متعلق به امروز نیستند؛ گزینه‌های Sentinel-2 سال موزاییک را در نام خود دارند.
+بیرون از محدودهٔ تصویر تاریخی فقط نقشهٔ پایه دیده می‌شود. لایه‌های مقایسه نیز الزاماً تصویر زنده یا متعلق به امروز نیستند؛ گزینه‌های Sentinel-2 بازهٔ خورشیدی سال موزاییک را در نام خود دارند.
 
-Hatched areas indicate missing historical coverage. Satellite basemaps are not live imagery; Sentinel-2 options identify their mosaic year explicitly.
+Outside historical coverage, only the basemap is visible. Satellite basemaps are not live imagery; Sentinel-2 options show the Solar Hijri range corresponding to their mosaic year.
 
 ## نقشه‌ها و تصاویر مقایسه | Comparison basemaps
 
