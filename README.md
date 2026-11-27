@@ -74,6 +74,20 @@ Outside historical coverage, only the basemap is visible. Satellite basemaps are
 
 The app reports approximate RMS alignment discrepancies of **35 m, 88 m, and 132 m** for the 1335, 1960, and 1971 layers respectively. Accuracy varies across each layer. This map supports historical interpretation; parcel boundaries and precise measurements require appropriate survey data.
 
+### وضعیت زمین‌مرجع‌سازی | Georeferencing status
+
+**وضعیت: در حال بهبود | Status: Ongoing refinement**
+
+فرایند زمین‌مرجع‌سازی نقشه‌ها و تصاویر تاریخی این پروژه همچنان در حال بهبود است. نقاط کنترل زمینی، تطابق عوارض تاریخی و معاصر و اختلاف‌های مکانی به‌تدریج مورد بازبینی قرار می‌گیرند.
+
+مقادیر فعلی خطای RMS نهایی نیستند و ممکن است در نسخه‌های آینده تغییر کنند. همچنین این مقادیر لزوماً بیانگر دقت مکانی مستقل در تمام نقاط نقشه نیستند.
+
+The georeferencing of historical maps and aerial imagery is undergoing ongoing refinement. Ground control points, historical-to-modern feature alignment, and spatial discrepancies are progressively reviewed.
+
+Current RMS values are preliminary and subject to revision. They should not be interpreted as independently validated positional accuracy across the entire map.
+
+Spatial alignment issues can be reported through [GitHub Issues](https://github.com/mohammadyazdaniz/ahvaz-map/issues).
+
 ## اشتراک‌گذاری نما | Share a map view
 
 The URL stores the map state after `#`. For example:
