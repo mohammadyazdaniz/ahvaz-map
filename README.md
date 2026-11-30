@@ -8,7 +8,7 @@
 
 [![نقشهٔ سحاب با برچسب ۱۹۷۱، مجموعهٔ دانشگاه ویسکانسین–میلواکی | Sahab Map of Ahwaz, UWM Libraries](assets/ahvaz-map-preview.png)](https://mohammadyazdaniz.github.io/ahvaz-map/)
 
-*پیش‌نمایش نقشهٔ تاریخی لایهٔ ۱۹۷۱، از مجموعهٔ دانشگاه ویسکانسین–میلواکی. برای ورود به نقشهٔ تعاملی، تصویر را انتخاب کنید. / Preview of the historical map used for the 1971 layer, from UWM Libraries. Select it to open the interactive map.*
+*پیش‌نمایش نقشهٔ تاریخی سال ۱۳۳۵. برای ورود به نقشهٔ تعاملی، تصویر را انتخاب کنید.*
 
 ## لایه‌های تاریخی و منابع | Historical layers and sources
 
